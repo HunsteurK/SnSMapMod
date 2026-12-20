@@ -13,10 +13,11 @@ or included.
 | File | What it does |
 |---|---|
 | `SnsMapMod/Plugin.cs` | BepInEx entry point. Adds a Harmony postfix to `ProjectMage.GameVersion.Draw()` (called once per frame inside the HUD sprite batch) that calls `MapOverlay.Draw()`. |
-| `SnsMapMod/MapOverlay.cs` | The map: reads the loaded level and the game state, draws the minimap / full map, reads the keys M, N and 1-8. |
+| `SnsMapMod/MapOverlay.cs` | The map: reads the loaded level and the game state, draws the minimap / full map, zoom and panning. |
+| `SnsMapMod/MapConfig.cs` | Settings and key bindings (`BepInEx/config/hunsteur.snsmapmod.cfg`). When [SaS2ModOptions](https://www.nexusmods.com/saltandsacrifice/mods/40) is installed, they are also registered in its in-game menu (keyboard and gamepad bindings). Optional: without it the map reads the .cfg file itself. |
 | `tools/strings.py` | Source of the translated texts (12 languages) that are in `MapOverlay.cs`. |
 
-The plugin makes no network access and writes only in `%LOCALAPPDATA%\SnsMapMod`
+The plugin makes no network access and writes only its BepInEx config file and `%LOCALAPPDATA%\SnsMapMod`
 (explored map, filters, error log).
 
 ## Build
@@ -24,16 +25,17 @@ The plugin makes no network access and writes only in `%LOCALAPPDATA%\SnsMapMod`
 Deterministic: the same sources give a byte-identical `SnsMapMod.dll`.
 
 Requirements (Linux): the .NET SDK (only its Roslyn compiler is used), Mono's .NET 4.5 reference
-assemblies (`mono-devel`), the game's DLLs (only referenced) and `BepInEx/core` from Sacrificed BepInEx.
+assemblies (`mono-devel`), the game's DLLs (only referenced), `BepInEx/core` from Sacrificed BepInEx and
+`amione.SaS2ModOptions.dll` (only referenced).
 
 ```
-GAME="/path/to/Project Mage" BEPINEX="/path/to/BepInEx/core" ./build.sh
+GAME="/path/to/Project Mage" BEPINEX="/path/to/BepInEx/core" MODOPTIONS="/path/to/amione.SaS2ModOptions.dll" ./build.sh
 ```
 
-Release 2.0:
+Release 2.1:
 
 ```
-fefb971f01a7065d1ff309446ccde9c9c414d1a2eee5b665892d34bad127b558  SnsMapMod.dll
+eb2d299a471d5ae5270dc7af645ab5f84f28bb4f16450cf654cabe38d5ff59ac  SnsMapMod.dll
 ```
 
 Version 1.x (standalone installer that patched `ProjectMage.exe` with Mono.Cecil) is in the git
