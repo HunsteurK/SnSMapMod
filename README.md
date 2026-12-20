@@ -4,7 +4,7 @@ In-game map for **Salt and Sacrifice** (Ska Studios): minimap and full map with 
 bosses, NPCs, doors, mages, chests, mage clues and your lost salt. Nexus Mods page:
 https://www.nexusmods.com/saltandsacrifice/mods/50
 
-Since version 7 it is a **BepInEx 6 plugin** and needs
+Since version 2.0 it is a **BepInEx 6 plugin** and needs
 [Sacrificed BepInEx](https://www.nexusmods.com/saltandsacrifice/mods/43). No game file is modified
 or included.
 
@@ -30,11 +30,11 @@ assemblies (`mono-devel`), the game's DLLs (only referenced) and `BepInEx/core` 
 GAME="/path/to/Project Mage" BEPINEX="/path/to/BepInEx/core" ./build.sh
 ```
 
-Release 7.0:
+Release 2.0:
 
 ```
-c62653e6226aba183d8df491c6dcf2215fb5129945fa00423b7eaa4f8e349378  SnsMapMod.dll
+fefb971f01a7065d1ff309446ccde9c9c414d1a2eee5b665892d34bad127b558  SnsMapMod.dll
 ```
 
-Version 6.2 (standalone installer that patched `ProjectMage.exe` with Mono.Cecil) is in the git
+Version 1.x (standalone installer that patched `ProjectMage.exe` with Mono.Cecil) is in the git
 history.
