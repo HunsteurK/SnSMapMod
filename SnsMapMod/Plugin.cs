@@ -6,7 +6,7 @@ using HarmonyLib;
 
 namespace SnsMapMod
 {
-    [BepInPlugin("hunsteur.snsmapmod", "SnsMapMod", "2.1.0")]
+    [BepInPlugin("hunsteur.snsmapmod", "SnsMapMod", "2.2.0")]
     [BepInDependency("amione.SaS2ModOptions", BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BasePlugin
     {

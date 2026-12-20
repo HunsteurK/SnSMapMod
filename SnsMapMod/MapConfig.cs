@@ -16,16 +16,16 @@ namespace SnsMapMod
         // actions, in menu order
         public const int A_TOGGLE = 0, A_REVEAL = 1, A_ZOOM_IN = 2, A_ZOOM_OUT = 3, A_CENTER = 4,
                          A_PAN_UP = 5, A_PAN_DOWN = 6, A_PAN_LEFT = 7, A_PAN_RIGHT = 8, A_FILTER0 = 9;
-        public const int ACTIONS = 17;
+        public const int ACTIONS = 19;
 
         // key strings use the SaS2ModOptions format: modifier|key|pad modifier|pad button|enabled
         static readonly string[] IDS = { "ToggleMap", "ShowWholeArea", "ZoomIn", "ZoomOut", "CenterOnPlayer",
             "PanUp", "PanDown", "PanLeft", "PanRight",
-            "FilterObelisks", "FilterBosses", "FilterNpcs", "FilterDoors", "FilterMages", "FilterChests", "FilterSacks", "FilterClues" };
+            "FilterObelisks", "FilterBosses", "FilterNpcs", "FilterDoors", "FilterMages", "FilterChests", "FilterSacks", "FilterClues", "FilterTomes", "FilterTraversal" };
         static readonly string[] LABELS = { "Minimap / map / hide", "Show whole area (fog)", "Zoom in", "Zoom out", "Center on player",
             "Move map up", "Move map down", "Move map left", "Move map right",
             "Filter: obelisks", "Filter: bosses", "Filter: NPCs", "Filter: doors and levers", "Filter: mages (tracked / all / none)",
-            "Filter: chests", "Filter: sacks", "Filter: mage clues" };
+            "Filter: chests", "Filter: sacks", "Filter: mage clues", "Filter: Tomes of Fates", "Filter: grapple, Luna and ether points" };
         // shown at the bottom of the Mod Options menu (and as comments in the .cfg file)
         static readonly string[] HELP = {
             "Switches between minimap, full map and hidden.",
@@ -38,10 +38,11 @@ namespace SnsMapMod
             "Shows or hides obelisks (full map open).", "Shows or hides bosses (full map open).",
             "Shows or hides NPCs (full map open).", "Shows or hides doors and levers (full map open).",
             "Mages: tracked one only, all, or none (full map open).", "Shows or hides unopened chests (full map open).",
-            "Shows or hides untaken sacks (full map open).", "Shows or hides mage clues (full map open)." };
+            "Shows or hides untaken sacks (full map open).", "Shows or hides mage clues (full map open).",
+            "Shows or hides Tomes of Fates (full map open).", "Shows or hides grapple points, Luna points and ether vents (full map open)." };
         static readonly string[] DEFAULTS = { "None|M|0|0|1", "None|N|0|0|1", "None|Add|0|0|1", "None|Subtract|0|0|1", "None|Home|0|0|1",
             "None|Up|0|0|1", "None|Down|0|0|1", "None|Left|0|0|1", "None|Right|0|0|1",
-            "None|D1|0|0|1", "None|D2|0|0|1", "None|D3|0|0|1", "None|D4|0|0|1", "None|D5|0|0|1", "None|D6|0|0|1", "None|D7|0|0|1", "None|D8|0|0|1" };
+            "None|D1|0|0|1", "None|D2|0|0|1", "None|D3|0|0|1", "None|D4|0|0|1", "None|D5|0|0|1", "None|D6|0|0|1", "None|D7|0|0|1", "None|D8|0|0|1", "None|D9|0|0|1", "None|D0|0|0|1" };
 
         public static ConfigEntry<string>[] Keys = new ConfigEntry<string>[ACTIONS];
         public static ConfigEntry<float> MiniSize, MiniOpacity, MiniZoom, FullBackground;
